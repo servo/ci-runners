@@ -84,7 +84,7 @@ if (!(Test-Path .\image-built)) {
         Check
         curl.exe -fsSLO 'http://192.168.100.1:8000/image-deps/windows10/vs_community.exe'; Check
         .\vs_community.exe --wait --focusedUi --addProductLang en-us `
-            --add Microsoft.VisualStudio.Component.Windows10SDK.19041 `
+            --add Microsoft.VisualStudio.Component.Windows11SDK.26100 `
             --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
             --add Microsoft.VisualStudio.Component.VC.ATL `
             --passive | Out-Default; Check
