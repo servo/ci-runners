@@ -1,5 +1,4 @@
 #/bin/sh
-if ! git pull | grep -q "Already up to date"; then
-    echo "Updating docker image."
-    ./build.sh --sdk-path ~/sdk.zip
-fi
+git pull
+docker system prune --all
+./build.sh --sdk-path ~/sdk.zip
