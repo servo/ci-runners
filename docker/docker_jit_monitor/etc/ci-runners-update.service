@@ -1,0 +1,12 @@
+[Unit]
+Description=Update the CI image if it changed.
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+Environment="DOCKER_HOST=unix://%t/docker.sock"
+Environment="PATH=%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+WorkingDirectory=%h/ci-runners/docker
+ExecStart=/usr/bin/bash %h/ci-runners/docker/docker_jit_monitor/etc/update.sh
+TimeoutStartSec=4h
